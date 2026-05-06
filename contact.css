@@ -1,0 +1,218 @@
+:root {
+    --text: #ffffff;
+    --muted: #ababab;
+    --accent: #e5e5e5;
+    --border: rgba(255, 255, 255, 0.1);
+    --sidebar-bg: rgba(9, 9, 9, 0.95);
+    cursor: crosshair;
+}
+
+#page-transition {
+    position: fixed; inset: 0; background: #000; z-index: 10000;
+    opacity: 1; pointer-events: all;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- LUXURY NOTIFICATION --- */
+#notification {
+    position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+    background: #fff; color: #000; padding: 20px 40px;
+    font-size: 11px; font-weight: 700; letter-spacing: 4px;
+    z-index: 99999; transition: top 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid #fff;
+}
+#notification.show { top: 40px; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; text-transform: uppercase; }
+
+body {
+    background-image: linear-gradient(rgba(0,0,0,0.95), rgba(0,0,0,0.85)),
+        url('https://www.transparenttextures.com/patterns/carbon-fibre-big.png'), url('BACKG.jpg');
+    background-size: initial, initial, cover; background-position: center;
+    background-attachment: fixed; background-color: #000; color: var(--text);
+    font-family: 'Space Grotesk', sans-serif; 
+    overflow: hidden; width: 100vw; height: 100vh;
+}
+
+/* --- SIDEBAR (UNTOUCHED) --- */
+/* --- ENHANCED SIDEBAR --- */
+
+aside {
+    width: 300px; 
+    height: 100vh; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 60px 40px; /* Increased top padding for breathing room */
+    border-right: 1px solid var(--border);
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between;
+    z-index: 500; 
+    background: var(--sidebar-bg); 
+    backdrop-filter: blur(30px) saturate(150%); /* Deeper blur effect */
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Container for the logo with a micro-glow effect */
+.logo-container {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 30px; 
+    margin-bottom: 50px;
+    display: flex; 
+    justify-content: flex-start; /* Aligned left for editorial look */
+    align-items: center;
+    position: relative;
+}
+
+/* Subtle line decoration under the logo */
+.logo-container::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 40px;
+    height: 1px;
+    background: var(--text);
+    box-shadow: 0 0 10px var(--text);
+}
+
+.logo-img { 
+    max-width: 150px; 
+    height: auto; 
+    display: block; 
+    filter: brightness(1.1) drop-shadow(0 0 5px rgba(255,255,255,0.1));
+}
+
+/* Navigation List Enhancement */
+nav ul { list-style: none; }
+nav li { margin-bottom: 22px; }
+
+nav a { 
+    color: var(--muted); 
+    text-decoration: none; 
+    font-size: 0.75rem; /* Slightly smaller for premium feel */
+    letter-spacing: 2.5px; /* Wider tracking */
+    font-weight: 400; 
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 0;
+}
+
+/* Animated Dot Indicator for Active/Hover */
+nav a::before {
+    content: '→';
+    position: absolute;
+    left: -20px;
+    opacity: 0;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+nav a:hover, 
+nav a.active { 
+    color: var(--text); 
+    padding-left: 25px;
+    letter-spacing: 4px; /* Text expands on hover */
+}
+
+nav a:hover::before,
+nav a.active::before {
+    opacity: 1;
+    left: 0;
+}
+
+/* Footer Section with Metadata Styling */
+.aside-footer { 
+    font-size: 0.6rem; 
+    color: rgba(255, 255, 255, 0.3); /* Lowered opacity for hierarchy */
+    line-height: 2; 
+    border-top: 1px solid var(--border); 
+    padding-top: 30px;
+    letter-spacing: 1px;
+}
+
+/* Decorative background element for the sidebar */
+aside::before {
+    content: 'ARCHIVE.SYS';
+    position: absolute;
+    bottom: 120px;
+    left: -30px;
+    transform: rotate(-90deg);
+    font-family: 'Syncopate';
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.02);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 1024px) {
+    aside {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 30px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+    
+    .logo-container { margin-bottom: 20px; }
+    
+    nav ul {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    
+    nav li { margin-bottom: 0; }
+    
+    .aside-footer { display: none; }
+}
+/* --- MAIN CONTENT --- */
+main { 
+    position: absolute; left: 300px; top: 0;
+    width: calc(100% - 300px); height: 100vh; 
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 5%;
+}
+
+.terminal-grid {
+    display: grid; grid-template-columns: 1.2fr 0.8fr;
+    width: 100%; max-width: 1200px; gap: 80px;
+}
+
+/* FONT WEIGHTS */
+.main-heading { font-size: 5vw; font-weight: 700; letter-spacing: -3px; line-height: 0.9; margin-bottom: 40px; }
+
+.contact-form { display: flex; flex-direction: column; gap: 25px; }
+.input-wrapper { position: relative; border-bottom: 1px solid var(--border); padding: 15px 0; }
+.input-wrapper label { position: absolute; top: -5px; left: 0; font-size: 9px; color: var(--muted); letter-spacing: 2px; }
+
+input, textarea {
+    width: 100%; background: transparent; border: none; outline: none;
+    color: #fff; font-family: 'Space Grotesk'; font-size: 1.1rem;
+    text-transform: none; padding-top: 10px; font-weight: 400;
+}
+textarea { height: 100px; resize: none; }
+
+.btn-submit {
+    background: #fff; color: #000; border: 1px solid #fff;
+    padding: 20px; font-size: 10px; font-weight: 700;
+    letter-spacing: 4px; cursor: pointer; transition: all 0.5s ease;
+    margin-top: 20px; align-self: flex-start; width: 100%;
+}
+.btn-submit:hover { background: transparent; color: #fff; letter-spacing: 6px; }
+
+/* --- LINKS SECTION --- */
+.links-panel { border-left: 1px solid var(--border); padding-left: 60px; display: flex; flex-direction: column; justify-content: center; }
+.link-item { margin-bottom: 45px; text-decoration: none; display: block; }
+.link-label { font-size: 9px; color: var(--muted); letter-spacing: 3px; display: block; margin-bottom: 8px; }
+.link-value { font-size: 1.4rem; font-weight: 400; color: #fff; transition: 0.3s; text-transform: none; }
+.link-item:hover .link-value { color: var(--muted); transform: translateX(10px); }
+
+.scroll-hint { position: fixed; bottom: 40px; right: 40px; font-size: 9px; letter-spacing: 4px; color: #444; }
+

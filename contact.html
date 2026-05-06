@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>222JEN | CONTACT</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="contact.css">
+
+</head>
+<body>
+
+    <div id="page-transition"></div>
+    <div id="notification">MESSAGE HAS BEEN SENT</div>
+
+    <aside>
+        <div>
+            <div class="logo-container">
+                <img src="logo png.png" alt="Logo" class="logo-img">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="shop.html" class="nav-link">Collection</a></li>
+                    <li><a href="ABOUT.HTML" class="nav-link">ABOUT US</a></li>
+                    <li><a href="services.html" class="nav-link">SERVICES</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="aside-footer">
+            INSTAGRAM: @222JEN<br>
+            ID NO: 20235108<br><br>
+            @222JEN <span>/</span> 2026<br>
+            MANDAPAT, JENNELLE DUANE K.
+        </div>
+    </aside>
+
+    <div class="scroll-hint">SYSTEM_LINK // READY</div>
+
+    <main>
+        <div class="terminal-grid">
+            <div class="transmission-box">
+                <h2 class="main-heading">MESSAGE US</h2>
+                <form class="contact-form">
+                    <div class="input-wrapper">
+                        <label>YOUR NAME</label>
+                        <input type="text" placeholder="NAME / ALIAS" required>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>YOUR EMAIL</label>
+                        <input type="email" placeholder="YOUR@EMAIL.COM" required>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>YOUR MESSAGE</label>
+                        <textarea placeholder="ENTER YOUR MESSAGE..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">SEND MESSAGE</button>
+                </form>
+            </div>
+
+            <div class="links-panel">
+                <a href="https://instagram.com/twooojen?" class="link-item">
+                    <span class="link-label">INSTAGRAM</span>
+                    <span class="link-value">twooojen</span>
+                </a>
+                <a href="https://discord.com/users/melovemealot6424" class="link-item">
+                    <span class="link-label">DISCORD</span>
+                    <span class="link-value">melovemealot</span>
+                </a>
+                <a href="https://www.youtube.com/@jenofthesharingan" class="link-item">
+                    <span class="link-label">YOUTUBE ARCHIVE</span>
+                    <span class="link-value">jenofthesharingan</span>
+                </a>
+                <a href="https://tiktok.com/@twooojen?" class="link-item">
+                    <span class="link-label">TIKTOK</span>
+                    <span class="link-value">jenthebaptist</span>
+                </a>
+                <div class="link-item">
+                    <span class="link-label">EMAIL DIRECT</span>
+                    <span class="link-value">jennelle102816@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const overlay = document.getElementById('page-transition');
+        const notification = document.getElementById('notification');
+
+        window.addEventListener('load', () => {
+            overlay.style.opacity = '0';
+            setTimeout(() => { overlay.style.pointerEvents = 'none'; }, 800);
+            gsap.from(".main-heading", { duration: 1.2, opacity: 0, y: 30, ease: "power4.out" });
+            gsap.from(".input-wrapper", { duration: 1, opacity: 0, x: -20, stagger: 0.1, delay: 0.4 });
+            gsap.from(".link-item", { duration: 1, opacity: 0, x: 20, stagger: 0.1, delay: 0.6 });
+        });
+
+        // PREVENT "CYBER" LOADING, USE EXPENSIVE NOTIF
+        const contactForm = document.querySelector('.contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const button = contactForm.querySelector('.btn-submit');
+            
+            button.disabled = true;
+            button.innerText = "SENDING...";
+
+            setTimeout(() => {
+                // Show Notif
+                notification.classList.add('show');
+                
+                // UI Reset
+                button.innerText = "SENT";
+                button.style.background = "transparent";
+                button.style.color = "#fff";
+                contactForm.reset();
+
+                // Hide and Reset
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        button.disabled = false;
+                        button.innerText = "SEND MESSAGE";
+                        button.style.background = "#fff";
+                        button.style.color = "#000";
+                    }, 1000);
+                }, 3000);
+            }, 1000);
+        });
+
+        // Navigation (Untouched)
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const target = this.getAttribute('href');
+                if (target && target !== '#' && target.includes('.html')) {
+                    e.preventDefault();
+                    overlay.style.pointerEvents = 'all';
+                    overlay.style.opacity = '1';
+                    setTimeout(() => { window.location.href = target; }, 800);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

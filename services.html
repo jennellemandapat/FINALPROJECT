@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>222JEN | SERVICES</title>
+    <!-- notification animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="services.css"> 
+</head>
+<body>
+
+    <!-- PAGE TRANSITION OVERLAY -->
+    <div id="page-transition"></div>
+
+    <!-- The pop up form for service requests -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-card">
+            <span class="close-modal" id="close-btn">[ CLOSE ]</span>
+            <h3>SERVICE REQUEST</h3>
+            <form id="request-form">
+                <div class="form-group">
+                    <label>IDENTIFICATION / NAME</label>
+                    <input type="text" required placeholder="FULL NAME">
+                </div>
+                <div class="form-group">
+                    <label>CONTACT / EMAIL</label>
+                    <input type="email" required placeholder="EMAIL ADDRESS">
+                </div>
+                <div class="form-group">
+                    <label>SYSTEM SPECIFICATIONS</label>
+                    <textarea rows="3" placeholder="DESCRIBE YOUR REQUEST"></textarea>
+                </div>
+                <button type="submit" class="btn-action" style="width: 100%;">SUBMIT REQUEST</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION BOX -->
+    <div id="notification">
+        <p>SERVICE REQUEST SENT<br>PLEASE CHECK YOUR EMAIL</p>
+        <button class="btn-action" id="notif-ok" style="padding: 10px 30px;">OKAY</button>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside>
+        <div>
+            <div class="logo-container">
+                <img src="logo png.png" alt="Logo" class="logo-img">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="shop.html" class="nav-link">Collection</a></li>
+                    <li><a href="ABOUT.HTML" class="nav-link">ABOUT US</a></li>
+                    <li><a href="services.html" class="nav-link active">SERVICES</a></li>
+                    <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="aside-footer">
+            INSTAGRAM: @222JEN<br>
+            ID NO: 20235108<br><br><br>
+            @222JEN <span>/</span> 2026<br>
+            MANDAPAT, JENNELLE DUANE K.
+        </div>
+    </aside>
+
+    <!-- Visual hint for the user -->
+    <div class="scroll-hint">MOUSE WHEEL TO BROWSE</div>
+
+    <!-- MAIN CONTENT: Horizontal scrolling container -->
+    <main id="main-scroll">
+      
+        <section class="section-wrapper intro-section">
+             <div class="content-box" style="padding-left: 0;">
+                <span class="unit-tag">MOUSE WHEEL TO BROWSE</span>
+                <h2 class="main-heading">222JEN<br>SERVICES</h2>
+            </div>
+        </section>
+
+        <!-- Section 01: Customization -->
+        <section class="section-wrapper">
+            <div class="content-box">
+                <span class="unit-tag">ARCHIVE_SYSTEM / 01</span>
+                <h2 class="main-heading">CUSTOMIZE<br>GARMENTS</h2>
+                <div class="desc-card">
+                    <p class="desc-text">Our signature. We build custom patches and badges that tell your story. Whether it's complex embroidery or raw canvas screens, we integrate them seamlessly onto sleeves, chests, and backs.</p>
+                    <button class="btn-action open-modal">REQUEST ACCESS</button>
+                </div>
+            </div>
+            <div class="visual-box">
+                <div class="image-container-full"><img src="CUSTOM.png" alt="P1" class="parallax-img"></div>
+            </div>
+        </section>
+
+        <!-- Section 02: Tailoring -->
+        <section class="section-wrapper">
+            <div class="content-box">
+                <span class="unit-tag">ARCHIVE_SYSTEM / 02</span>
+                <h2 class="main-heading">TAILORING<br></h2>
+                <div class="desc-card">
+                    <p class="desc-text">This is where the magic happens. We specialize in distressing, enzyme washes, and custom dyeing. We treat every piece like a chemical experiment to achieve that perfect vintage fade or weathered patina.</p>
+                    <button class="btn-action open-modal">REQUEST ACCESS</button>
+                </div>
+            </div>
+            <div class="visual-box">
+                <div class="image-container-full"><img src="TAYLOR.png" alt="P2" class="parallax-img"></div>
+            </div>
+        </section>
+
+        <!-- Section 03: Laundry -->
+        <section class="section-wrapper">
+            <div class="content-box">
+                <span class="unit-tag">ARCHIVE_SYSTEM / 03</span>
+                <h2 class="main-heading">LAUNDRY &<br>WASH</h2>
+                <div class="desc-card">
+                    <p class="desc-text">Most laundry services kill your clothes. We revive them. At 222JEN Laundry, we understand that high-spec fabrics, custom embroidery, and raw edge deconstructions require more than just a standard wash cycle.</p>
+                    <button class="btn-action open-modal">REQUEST ACCESS</button>
+                </div>
+            </div>
+            <div class="visual-box">
+                <div class="image-container-full"><img src="WASH.png" alt="P3" class="parallax-img"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Selectors
+        const overlay = document.getElementById('page-transition');
+        const modal = document.getElementById('modal');
+        const notification = document.getElementById('notification');
+
+        // --- ENTRANCE ANIMATION ---
+        window.addEventListener('load', () => {
+            overlay.style.opacity = '0'; // Reveal the page
+            setTimeout(() => { overlay.style.pointerEvents = 'none'; }, 800);
+            
+            // GSAP stagger effect for text content and images
+            gsap.from(".content-box", { duration: 1.5, opacity: 0, x: -50, ease: "power4.out", stagger: 0.2 });
+            gsap.from(".image-container-full", { duration: 1.8, opacity: 0, scale: 0.9, ease: "power4.out", delay: 0.2 });
+        });
+
+        // --- MODAL LOGIC ---
+        document.querySelectorAll('.open-modal').forEach(btn => {
+            btn.addEventListener('click', () => {
+                modal.style.display = 'flex';
+                setTimeout(() => modal.style.opacity = '1', 10);
+            });
+        });
+
+        document.getElementById('close-btn').addEventListener('click', closeModal);
+        
+        function closeModal() {
+            modal.style.opacity = '0';
+            setTimeout(() => modal.style.display = 'none', 400);
+        }
+
+        // --- FORM SUBMISSION ---
+        document.getElementById('request-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal();
+            setTimeout(() => {
+                notification.style.display = 'block';
+                // Success pop-in animation
+                gsap.from("#notification", { scale: 0.8, opacity: 0, duration: 0.5, ease: "back.out" });
+            }, 500);
+        });
+
+        document.getElementById('notif-ok').addEventListener('click', () => {
+            notification.style.display = 'none';
+            document.getElementById('request-form').reset();
+        });
+
+        // --- HORIZONTAL SMOOTH SCROLL ENGINE ---
+        const scrollMain = document.getElementById('main-scroll');
+        let targetX = 0;   // Where the scroll wants to be
+        let currentX = 0;  // Where the scroll actually is (smoothed)
+        const ease = 0.075; // The smoothness factor (lower = smoother)
+
+        window.addEventListener('wheel', (e) => {
+            // Converts vertical mouse wheel movement into horizontal target movement
+            targetX += e.deltaY * 1.5;
+            const maxScroll = scrollMain.scrollWidth - scrollMain.clientWidth;
+            // Clamp value so we don't scroll past the content
+            targetX = Math.max(0, Math.min(targetX, maxScroll));
+        }, { passive: true });
+
+        // --- IMAGE EFFECT ---
+        let isHovering = false;
+        document.querySelectorAll('.section-wrapper').forEach(section => {
+            section.addEventListener('mouseenter', () => isHovering = true);
+            section.addEventListener('mouseleave', () => isHovering = false);
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            // If hovering over a card, pause parallax to focus on text
+            if (isHovering) return; 
+            // Calculate offset based on mouse position relative to center
+            const x = (window.innerWidth / 2 - e.pageX) / 45;
+            const y = (window.innerHeight / 2 - e.pageY) / 45;
+            gsap.to(".parallax-img", { x: x, y: y, duration: 3, ease: "power2.out" });
+        });
+
+        // --- ANIMATION LOOP ---
+        function update() {
+            // Linear "liquid" scroll feel
+            currentX += (targetX - currentX) * ease;
+            scrollMain.scrollLeft = currentX;
+            requestAnimationFrame(update);
+        }
+        update();
+    </script>
+</body>
+</html>

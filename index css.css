@@ -1,0 +1,255 @@
+/* --- ROOT VARIABLES --- */
+/* Defines the core color palette and effects Dark Mode */
+:root { 
+    --bg: #080808;                   /* black background */
+    --text: #ffffff;                 /* Pure white text */
+    --frame-color: rgba(255, 255, 255, 0.15); /* Semi-transparent white for UI borders */
+    --hero-filter: grayscale(1) brightness(0.3) contrast(1.5); /* Muted, high-contrast dark image effect */
+    --hero-scale: scale(1.15);       /* Subtle zoom-in effect */
+    --cursor-color: #ffffff;         /* White custom cursor */
+    --cursor-size: 16px;             /* Standard cursor diameter */
+}
+
+/* --- GLOBAL STYLES --- */
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: var(--bg); 
+    color: var(--text); 
+    overflow: hidden;                /* Prevents scrolling for a fixed application feel */
+    cursor: none;                    /* Hides the default system cursor to use the custom one */
+    transition: background-color 0.5s ease;
+}
+
+/* --- GRAIN OVERLAY --- */
+/* Creates a cinematic "film grain" texture using a generated SVG noise pattern */
+.overlay-grain {
+    position: fixed; inset: 0; z-index: 100; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.04;                   /* Keep very subtle yung tamang tama lang */
+    mix-blend-mode: multiply;        /* Blends the noise into the background colors */
+}
+
+/* --- ADAPTIVE CURSOR --- */
+/* The main ring of the custom cursor */
+#cursor {
+    width: var(--cursor-size); 
+    height: var(--cursor-size); 
+    border: 1.5px solid var(--cursor-color);
+    position: fixed; 
+    pointer-events: none;            /* Ensures cursor doesn't block clicks */
+    z-index: 9999;
+    transition: border-color 0.5s ease, width 0.3s ease, height 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The small dot inside the custom cursor ring */
+#cursor::after {
+    content: '';
+    width: 2px; height: 2px;
+    background: var(--cursor-color);
+    transition: background 0.5s ease;
+}
+
+/* --- FRAME --- */
+/* Decorative border that frames the viewport */
+.frame {
+    position: fixed; inset: 40px;    /* 40px padding from the screen edges */
+    border: 1px solid var(--frame-color);
+    pointer-events: none; z-index: 150;
+    transition: border-color 0.4s ease;
+}
+
+/* L shaped corner accents for the frame */
+.frame::before, .frame::after {
+    content: ''; position: absolute; width: 35px; height: 35px;
+    border: 2px solid var(--text);
+}
+.frame::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; } /* Top left corner */
+.frame::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }  /* Bottom right corner */
+
+/* --- HERO IMAGE SECTION --- */
+/* Container to clip the zoomed hero image */
+.hero-bg-wrapper {
+    position: absolute; inset: 0; overflow: hidden; z-index: 5;
+    background: var(--bg);
+}
+
+/* The actual background image with filters applied */
+.hero-bg {
+    width: 100%; height: 100%;
+    background-image: url('BACKG.jpg');
+    background-size: cover; background-position: center;
+    filter: var(--hero-filter);
+    transform: var(--hero-scale);
+    transition: filter 0.8s ease;
+}
+
+/* --- UI ELEMENTS --- */
+/* Main brand logo styling */
+.editorial-logo {
+    width: 38vw; max-width: 650px;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+
+/* Main Call to Action Button */
+.main-cta {
+    background: var(--text); color: var(--bg);
+    padding: 22px 80px; font-size: 11px;
+    letter-spacing: 1.5em; font-weight: 900;
+    text-indent: 1.5em;              /* Centers text visually due to high letter spacing */
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid var(--text);
+    position: relative; z-index: 110;
+}
+
+/* Ghost button hover effect */
+.main-cta:hover {
+    background: transparent; color: var(--text);
+}
+
+
+/* Heads-Up Display (HUD) style text elements */
+.hud { 
+    font-family: 'Space Mono', monospace; font-size: 9px; 
+    letter-spacing: 0.4em; position: fixed; z-index: 160; 
+    text-transform: uppercase; color: var(--text);
+    opacity: 0.4;
+    font-weight: 700;
+}
+
+/* Increase HUD visibility slightly in light mode */
+.light-mode .hud { opacity: 0.7; }
+
+/* Cinematic typography class */
+.hype { font-family: 'Syncopate', sans-serif; }
+
+/* --- SCREEN WIPE / TRANSITION --- */
+/* Full-screen overlay used for page transitions or scene changes */
+#wipe {
+    position: fixed; 
+    inset: 0; 
+    background: #000000;              /* Cinematic black fade */
+    z-index: 2000;                   /* Highest priority layer */
+    pointer-events: none; 
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+/* Class to trigger the fade-in effect via JavaScript */
+#wipe.active {
+    opacity: 1;
+    pointer-events: all;             /* Prevents interaction during transition */
+}
+
+:root { 
+    --bg: #080808; 
+    --text: #ffffff; 
+    --perf-color: rgba(255, 255, 255, 0.15);
+    /* Synchronized Logo Size for Preloader and Main UI */
+    --logo-size: 22vw;
+    --logo-max-width: 340px;
+}
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: var(--bg); 
+    color: var(--text); 
+    margin: 0;
+    overflow: hidden; /* Prevent scrolling to keep the "app" feel */
+    cursor: none;     /* Hide default cursor for custom cursor implementation */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- ENHANCED PRELOADER --- */
+#intro-loader {
+    position: fixed; inset: 0; display: flex; justify-content: center; align-items: center; z-index: 9999;
+    background: transparent;
+}
+
+/* Dark vertical blocks that slide away during the intro */
+.loader-panel {
+    position: absolute; width: 25%; height: 100%; background: #000; top: 0;
+}
+
+.intro-logo {
+    width: var(--logo-size); 
+    max-width: var(--logo-max-width);
+    z-index: 10000; 
+    opacity: 0;
+    filter: blur(15px) brightness(3); /* Glow effect for the reveal */
+    transform-origin: center center;
+}
+
+/* --- THE BACKGROUND ENGINE --- */
+.hero-bg-wrapper { 
+    position: fixed; inset: 0; overflow: hidden; z-index: 5; 
+    background: #000; 
+}
+
+/* Subtle dot-grid pattern (parallax mesh) */
+.bg-mesh {
+    position: absolute; inset: -100px;
+    background-image: radial-gradient(var(--perf-color) 1.2px, transparent 1.2px);
+    background-size: 8px 8px; opacity: 0.4; z-index: 2;
+}
+
+/* Large background typography */
+.bg-text-giant {
+    position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 42vw; font-weight: 900; color: rgba(255, 255, 255, 0.04);
+    letter-spacing: -0.05em; line-height: 0.7; white-space: nowrap;
+    z-index: 1; pointer-events: none; user-select: none;
+}
+
+/* High-contrast hero image layer */
+.hero-img-layer {
+    position: absolute; inset: -15%;
+    background-image: url('BACKG.jpg'); background-size: cover; background-position: center;
+    filter: grayscale(1) brightness(0.2) contrast(1.4);
+    mix-blend-mode: screen; opacity: 0; z-index: 3;
+}
+
+/* Darkening radial gradient to focus attention on the center */
+.bg-vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.9) 100%);
+    z-index: 4;
+}
+
+/* --- OVERLAYS --- */
+/* Dynamic grain effect container */
+.noise-canvas {
+    position: fixed; inset: 0; z-index: 10; pointer-events: none;
+    opacity: 0.12; mix-blend-mode: overlay;
+}
+
+/* Custom Minimalist Cursor */
+#cursor {
+    width: 6px; height: 6px; background: #fff; border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9999;
+    mix-blend-mode: difference; /* Ensures visibility on both light and dark areas */
+}
+
+/* Main Interaction Button */
+.main-cta {
+    background: transparent; color: #fff; padding: 20px 90px; font-size: 11px; 
+    letter-spacing: 1.8em; font-weight: 900; border: 1px solid rgba(255,255,255,0.2); 
+    text-indent: 1.8em; text-transform: uppercase;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative; z-index: 100;
+}
+
+.main-cta:hover { 
+    background: #fff; color: #000; border-color: #fff; 
+    letter-spacing: 2.1em; text-indent: 2.1em; 
+}
+
+.editorial-logo { 
+    width: var(--logo-size); 
+    max-width: var(--logo-max-width); 
+    z-index: 100; 
+    position: relative; 
+}
